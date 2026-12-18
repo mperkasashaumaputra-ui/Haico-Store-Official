@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4ead8">
+<title>Haico Store Official — Gaming Market</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amaranth:wght@400;700&family=Bowlby+One+SC&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f4ead8;--blue:#ffffff;--ink:#151515;--pink:#151515;--white:#fff;--line:3px solid var(--ink);--shadow:5px 5px 0 var(--ink)}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Montserrat,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1200px;margin:auto;padding:0 18px}
+.topbar{background:var(--ink);color:white;border-bottom:4px solid var(--pink);position:sticky;top:0;z-index:10}.nav{height:72px;display:flex;align-items:center;gap:18px;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;color:white;text-decoration:none}.brandmark{font:38px 'Bowlby One SC';color:var(--white);-webkit-text-stroke:1.5px var(--ink);text-shadow:3px 3px 0 #fff;transform:rotate(-5deg)}.brandname{font:22px 'Amaranth';line-height:.9}.brandname small{display:block;font:10px Montserrat;letter-spacing:3px;margin-top:5px}.navlinks{display:flex;gap:18px;align-items:center}.navlinks a,.navlinks button{color:white;text-decoration:none;background:none;border:0;font-weight:800;font-size:13px}.navlinks a:hover,.navlinks button:hover{color:var(--blue)}.cart{background:var(--pink)!important;border:2px solid white!important;padding:10px 14px;border-radius:99px}
+.hero{margin:24px auto 30px;background:var(--ink);color:white;border:4px solid var(--ink);box-shadow:var(--shadow);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;min-height:300px;position:relative}.hero:after{content:"";position:absolute;right:-30px;top:-50px;width:180px;height:180px;border:18px solid var(--blue);transform:rotate(35deg);opacity:.8}.hero-copy{padding:34px;z-index:1}.eyebrow{display:inline-block;background:var(--blue);color:var(--ink);font-weight:900;padding:7px 12px;transform:skew(-7deg);font-size:11px;letter-spacing:1px}.hero h1{font:clamp(40px,7vw,76px)/.9 'Bowlby One SC';margin:20px 0 12px;text-transform:uppercase;text-shadow:4px 4px 0 #fff;letter-spacing:-1px}.hero h1 span{color:var(--blue);-webkit-text-stroke:1px white}.hero p{font-weight:700;max-width:520px;line-height:1.6;color:#eee}.btn{border:2px solid var(--ink);background:var(--pink);color:white;font-weight:900;padding:12px 18px;border-radius:12px;box-shadow:3px 3px 0 var(--blue);display:inline-block;text-decoration:none}.hero-art{display:flex;align-items:center;justify-content:center;padding:25px;background:repeating-linear-gradient(135deg,#ffffff 0 18px,#151515 18px 26px,#f4ead8 26px 44px)}.hero-sticker{background:var(--cream);color:var(--ink);border:4px solid var(--ink);box-shadow:7px 7px 0 #fff;padding:24px 20px;text-align:center;transform:rotate(5deg);max-width:300px}.hero-sticker b{font:32px 'Bowlby One SC';display:block;line-height:1}.hero-sticker span{font-weight:900;letter-spacing:2px}
+.section{margin:34px auto}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}.section-title{font:clamp(24px,4vw,34px) 'Bowlby One SC';text-transform:uppercase;margin:0;text-shadow:2px 2px 0 var(--blue)}.section-head p{margin:5px 0 0;font-size:12px;font-weight:700}
+.games{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}.game{border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:white;box-shadow:3px 3px 0 var(--ink);cursor:pointer;transition:.15s}.game:hover{transform:translateY(-4px)}.game-art{height:105px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:var(--game,#ffffff)}.game-art:before,.product-image:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 15px,#ffffff30 15px 20px)}.game-art strong{font:26px 'Bowlby One SC';color:white;-webkit-text-stroke:1.5px var(--ink);text-shadow:3px 3px 0 var(--ink);z-index:1}.game-name{padding:9px 5px;text-align:center;font-size:11px;font-weight:900;min-height:43px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.search{flex:1;min-width:180px;padding:12px 14px;border:2px solid var(--ink);border-radius:10px;background:white}.filter{padding:10px;border:2px solid var(--ink);border-radius:10px;background:white;font-weight:800}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{background:white;border:3px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:4px 4px 0 var(--ink);display:flex;flex-direction:column}.product-image{height:175px;background:linear-gradient(135deg,var(--cream),#fff);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}.product-image img{width:100%;height:100%;object-fit:cover;position:relative;z-index:1}.product-image .placeholder{font:34px 'Bowlby One SC';color:white;-webkit-text-stroke:1.5px var(--ink);text-shadow:3px 3px 0 var(--pink);z-index:1}.game-tag{position:absolute;left:9px;top:9px;background:var(--pink);color:white;border:2px solid var(--ink);padding:5px 8px;font-size:10px;font-weight:900;z-index:2}.card-body{padding:12px;display:flex;flex-direction:column;gap:7px;flex:1}.card h3{font-size:14px;margin:0;font-weight:900}.meta{font-size:11px;color:#555;line-height:1.45}.price{font-size:19px;color:var(--pink);font-weight:900}.stock{font-size:10px;font-weight:900;background:#ffffff;border:1px solid var(--ink);padding:5px 8px;border-radius:99px;align-self:flex-start}.buy{width:100%;border:0;border-radius:9px;background:var(--ink);color:white;padding:11px;font-weight:900;margin-top:auto}.buy:hover{background:var(--pink)}
+.empty{grid-column:1/-1;text-align:center;padding:40px;border:2px dashed var(--ink);border-radius:14px;font-weight:800}
+.payments{background:var(--ink);color:white;border:3px solid var(--ink);border-radius:16px;padding:20px;box-shadow:var(--shadow)}.pay-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:9px;margin-top:14px}.pay{background:white;color:var(--ink);border:2px solid var(--blue);border-radius:9px;text-align:center;padding:12px 5px;font-weight:900;font-size:12px}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0}.trust div{border:2px solid var(--ink);border-radius:12px;padding:14px;text-align:center;font-size:12px;font-weight:900;background:#fff}
+footer{background:var(--ink);color:white;margin-top:42px;padding:28px 0;border-top:7px solid var(--white)}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.foot a{color:var(--blue);font-weight:800;text-decoration:none}.muted{font-size:11px;color:#c8c8c8;line-height:1.6}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:15px;z-index:30}.modal.show{display:flex}.dialog{background:var(--cream);border:3px solid var(--ink);box-shadow:7px 7px 0 #fff;border-radius:16px;padding:20px;width:min(560px,100%);max-height:90vh;overflow:auto}.dialog h2{font:25px 'Bowlby One SC';margin:0 0 14px}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;font-weight:900}.field input,.field select,.field textarea{width:100%;padding:11px;border:2px solid var(--ink);border-radius:8px;background:white}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.secondary{background:white;color:var(--ink);border:2px solid var(--ink);padding:10px 14px;border-radius:9px;font-weight:900}.danger{background:#ffffff;color:#151515;border:2px solid #151515}
+.admin-panel{display:none;background:#fff;border:3px solid var(--ink);border-radius:15px;padding:18px;margin:25px auto;box-shadow:var(--shadow)}.admin-panel.show{display:block}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-list{display:grid;gap:8px;margin-top:15px}.admin-row{border:1px solid #aaa;border-radius:9px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}.admin-row button{padding:7px 9px;border:1px solid var(--ink);border-radius:7px;background:white;font-weight:800}
+.notice{background:#ffffff;border-left:5px solid #151515;padding:12px;font-size:11px;line-height:1.5;border-radius:7px}
+@media(max-width:850px){.games{grid-template-columns:repeat(4,1fr)}.products{grid-template-columns:repeat(2,1fr)}.pay-grid{grid-template-columns:repeat(4,1fr)}.navlinks a{display:none}.hero{grid-template-columns:1fr}.hero-art{min-height:150px}.trust{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:430px){.wrap{padding:0 12px}.nav{height:62px}.brandmark{font-size:31px}.brandname{font-size:18px}.hero-copy{padding:23px}.products{gap:10px}.product-image{height:135px}.card-body{padding:9px}.price{font-size:16px}.games{gap:7px}.game-art{height:80px}.game-art strong{font-size:21px}.game-name{font-size:10px}.pay-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap nav">
+<a class="brand" href="#"><span class="brandmark">H!</span><span class="brandname">HAICO STORE<small>OFFICIAL • GAMING MARKET</small></span></a>
+<nav class="navlinks"><a href="#kategori">Kategori</a><a href="#produk">Produk</a><a href="#pembayaran">Pembayaran</a><button onclick="openAdmin()">ADMIN</button><button class="cart" onclick="document.getElementById('produk').scrollIntoView()">🛒 Belanja</button></nav>
+</div></header>
+<main class="wrap">
+<section class="hero"><div class="hero-copy"><span class="eyebrow">YOUR GAME ACCOUNT MARKETPLACE</span><h1>PLAY MORE.<br><span>BE HAICO.</span></h1><p>Temukan akun game favoritmu. Pilih produk, cek detail, lalu hubungi Haico Store untuk proses pesanan.</p><a class="btn" href="#produk">JELAJAHI PRODUK ↗</a></div><div class="hero-art"><div class="hero-sticker"><b>HAICO<br>STORE!</b><span>GAME • ACCOUNT • COMMUNITY</span></div></div></section>
+<section class="section" id="kategori"><div class="section-head"><div><h2 class="section-title">Pilih Game</h2><p>Setiap kategori punya aksen visual khas Haico.</p></div></div><div class="games" id="gameList"></div></section>
+<section class="section" id="produk"><div class="section-head"><div><h2 class="section-title">Etalase Produk</h2><p>Akun pilihan dari Haico Store Official.</p></div></div>
+<div class="toolbar"><input class="search" id="search" placeholder="Cari nama akun atau game..." oninput="renderProducts()"><select class="filter" id="sort" onchange="renderProducts()"><option value="new">Terbaru</option><option value="low">Harga termurah</option><option value="high">Harga tertinggi</option></select><select class="filter" id="gameFilter" onchange="renderProducts()"><option value="">Semua game</option></select></div>
+<div class="products" id="productList"></div></section>
+<section class="section" id="pembayaran"><div class="payments"><h2 class="section-title" style="color:white;text-shadow:2px 2px var(--pink)">Metode Pembayaran</h2><p class="muted">Pembayaran dikonfirmasi langsung oleh admin Haico Store.</p><div class="pay-grid"><div class="pay">DANA</div><div class="pay">GoPay</div><div class="pay">SeaBank</div><div class="pay">Bank Jago</div><div class="pay">ShopeePay</div><div class="pay">BSI</div><div class="pay">Mandiri</div></div></div></section>
+<div class="trust"><div>✦ ADMIN LANGSUNG</div><div>⚡ KONFIRMASI CEPAT</div><div>▣ DETAIL PRODUK</div><div>♡ LAYANAN RESPONSIF</div></div>
+<section class="admin-panel" id="adminPanel"><div class="section-head"><div><h2 class="section-title">Dashboard Admin</h2><p>Kelola katalog Haico Store dari perangkat ini.</p></div><button class="secondary" onclick="logoutAdmin()">Keluar</button></div>
+<div class="notice">Versi awal menyimpan data di browser/perangkat ini. Gunakan menu Backup untuk mengunduh salinan data. Jangan masukkan password, kode OTP, atau data login game pelanggan ke catatan produk. Pastikan transaksi dan transfer akun sesuai ketentuan penerbit game.</div>
+<div class="admin-grid">
+<div class="field"><label>Nama produk</label><input id="pName" placeholder="Contoh: Akun Genshin AR 55"></div>
+<div class="field"><label>Game</label><select id="pGame"></select></div>
+<div class="field"><label>Harga (Rp)</label><input id="pPrice" type="number" min="0" placeholder="350000"></div>
+<div class="field"><label>Stok</label><input id="pStock" type="number" min="0" value="1"></div>
+<div class="field"><label>Detail singkat</label><input id="pDetail" placeholder="AR 55 • 5★ • Banyak karakter"></div>
+<div class="field"><label>Foto produk (opsional)</label><input id="pImage" type="file" accept="image/*"></div>
+</div>
+<div class="actions"><button class="btn" onclick="saveProduct()">+ Simpan Produk</button><button class="secondary" onclick="exportData()">Backup Data</button><label class="secondary" style="cursor:pointer">Pulihkan Backup<input type="file" accept="application/json" onchange="importData(event)" hidden></label><button class="secondary danger" onclick="resetProducts()">Reset contoh produk</button></div>
+<h3>Daftar produk</h3><div class="admin-list" id="adminList"></div>
+<h3>Pengaturan kontak & pembayaran</h3>
+<div class="admin-grid"><div class="field"><label>Nomor WhatsApp (format 62...)</label><input id="waNumber" value="628972886626"></div><div class="field"><label>Instagram</label><input id="igName" value="haicostore_official.one"></div><div class="field"><label>Nama pemilik rekening / penerima</label><input id="payOwner" placeholder="Isi nama penerima"></div><div class="field"><label>Instruksi pembayaran</label><textarea id="payInfo" rows="2" placeholder="Isi nomor rekening/e-wallet dan instruksi."></textarea></div></div>
+<button class="btn" onclick="saveSettings()">Simpan Pengaturan</button>
+</section>
+</main>
+<footer><div class="wrap foot"><div><div class="brandmark">H!</div><b style="font:22px 'Amaranth'">HAICO STORE OFFICIAL</b><div class="muted">PLAY MORE. BE HAICO.</div></div><div><a id="igLink" href="https://instagram.com/haicostore_official.one" target="_blank">Instagram @haicostore_official.one</a><br><a id="waLink" href="https://wa.me/628972886626" target="_blank">WhatsApp 0897-2886-626</a></div><div class="muted">© <span id="year"></span> Haico Store Official.<br>Independent seller; not affiliated with game publishers.</div></div></footer>
+<div class="modal" id="modal"><div class="dialog" id="dialog"></div></div>
+<script>
+const GAMES=[
+{name:"Genshin Impact",short:"GENSHIN",color:"#ffffff"},
+{name:"Punishing: Gray Raven",short:"PGR",color:"#151515"},
+{name:"Neverness to Everness",short:"NTE",color:"#f4ead8"},
+{name:"Wuthering Waves",short:"WUWА",color:"#151515"},
+{name:"Clash of Clans",short:"COC",color:"#ffffff"},
+{name:"FC Mobile",short:"FC",color:"#151515"},
+{name:"eFootball",short:"eF",color:"#ffffff"},
+{name:"Game Lainnya",short:"GAME",color:"#f4ead8"}
+];
+const sample=[
+{id:1,name:"Akun Genshin Impact",game:"Genshin Impact",price:350000,stock:1,detail:"AR 55 • Detail akun bisa ditanyakan via WhatsApp",image:"",created:Date.now()},
+{id:2,name:"Akun Wuthering Waves",game:"Wuthering Waves",price:400000,stock:1,detail:"Union Level • Detail resonator via WhatsApp",image:"",created:Date.now()-1},
+{id:3,name:"Akun PGR",game:"Punishing: Gray Raven",price:300000,stock:1,detail:"Level akun • Detail koleksi via WhatsApp",image:"",created:Date.now()-2},
+{id:4,name:"Akun FC Mobile",game:"FC Mobile",price:250000,stock:1,detail:"OVR • Detail skuad via WhatsApp",image:"",created:Date.now()-3}
+];
+let products=JSON.parse(localStorage.getItem("haico_products")||"null")||sample;
+let settings=JSON.parse(localStorage.getItem("haico_settings")||"{}");
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("haico_products",JSON.stringify(products))}
+function rupiah(n){return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n)}
+function renderGames(){
+ $("gameList").innerHTML=GAMES.map(g=>`<div class="game" onclick="filterGame('${g.name.replace(/'/g,"\\'")}')"><div class="game-art" style="--game:${g.color}"><strong>${g.short}</strong></div><div class="game-name">${g.name}</div></div>`).join("");
+ $("gameFilter").innerHTML='<option value="">Semua game</option>'+GAMES.map(g=>`<option>${g.name}</option>`).join("");
+ $("pGame").innerHTML=GAMES.map(g=>`<option>${g.name}</option>`).join("");
+}
+function filterGame(g){$("gameFilter").value=g;renderProducts();$("produk").scrollIntoView({behavior:"smooth"})}
+function renderProducts(){
+ let q=$("search").value.toLowerCase(),g=$("gameFilter").value,s=$("sort").value;
+ let arr=products.filter(p=>(p.name+" "+p.game+" "+p.detail).toLowerCase().includes(q)&&(!g||p.game===g));
+ if(s==="low")arr.sort((a,b)=>a.price-b.price);else if(s==="high")arr.sort((a,b)=>b.price-a.price);else arr.sort((a,b)=>b.created-a.created);
+ $("productList").innerHTML=arr.length?arr.map(p=>`<article class="card"><div class="product-image" style="background:${(GAMES.find(x=>x.name===p.game)||GAMES[7]).color}">${p.image?`<img src="${p.image}" alt="${p.name}">`:`<span class="placeholder">${(GAMES.find(x=>x.name===p.game)||GAMES[7]).short}</span>`}<span class="game-tag">${p.game}</span></div><div class="card-body"><h3>${esc(p.name)}</h3><div class="meta">${esc(p.detail||"Hubungi admin untuk detail akun.")}</div><div class="price">${rupiah(p.price)}</div><span class="stock">${p.stock>0?"Stok "+p.stock:"Stok habis"}</span><button class="buy" ${p.stock<1?"disabled":""} onclick="orderProduct(${p.id})">🛒 Pesan Sekarang</button></div></article>`).join(""):'<div class="empty">Produk belum ditemukan. Coba kata kunci lain.</div>';
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function orderProduct(id){
+ let p=products.find(x=>x.id===id);if(!p)return;
+ $("dialog").innerHTML=`<h2>Konfirmasi Pesanan</h2><p><b>${esc(p.name)}</b><br>${esc(p.game)} • ${rupiah(p.price)}</p><div class="field"><label>Nama pembeli</label><input id="buyerName" placeholder="Nama kamu"></div><div class="field"><label>Metode pembayaran pilihan</label><select id="buyerPay"><option>DANA</option><option>GoPay</option><option>SeaBank</option><option>Bank Jago</option><option>ShopeePay</option><option>BSI</option><option>Mandiri</option></select></div><div class="field"><label>Catatan / pertanyaan (opsional)</label><textarea id="buyerNote" rows="2"></textarea></div><div class="notice">Pesanan akan dikirim ke WhatsApp admin. Jangan kirim password atau kode OTP melalui formulir ini.</div><div class="actions"><button class="btn" onclick="sendOrder(${p.id})">Lanjut ke WhatsApp</button><button class="secondary" onclick="closeModal()">Batal</button></div>`;
+ $("modal").classList.add("show");
+}
+function sendOrder(id){
+ let p=products.find(x=>x.id===id),name=$("buyerName").value.trim();if(!name){alert("Isi nama pembeli terlebih dahulu.");return}
+ let msg=`Halo Haico Store, saya ingin memesan:%0AProduk: ${encodeURIComponent(p.name)}%0AGame: ${encodeURIComponent(p.game)}%0AHarga: ${encodeURIComponent(rupiah(p.price))}%0ANama: ${encodeURIComponent(name)}%0APembayaran: ${encodeURIComponent($("buyerPay").value)}%0ACatatan: ${encodeURIComponent($("buyerNote").value)}`;
+ let wa=(settings.wa||"628972886626").replace(/\D/g,"");window.open("https://wa.me/"+wa+"?text="+msg,"_blank");closeModal();
+}
+function closeModal(){$("modal").classList.remove("show")}
+function openAdmin(){
+ if(sessionStorage.getItem("haico_admin")==="yes"){$("adminPanel").classList.add("show");renderAdmin();$("adminPanel").scrollIntoView({behavior:"smooth"});return}
+ $("dialog").innerHTML=`<h2>Admin Haico Store</h2><p>Masukkan PIN admin untuk membuka dashboard.</p><div class="field"><label>PIN admin awal</label><input id="adminPin" type="password" placeholder="PIN"></div><div class="notice">PIN awal demo: <b>123456</b>. Ganti di kode sebelum website dipublikasikan. Ini hanya pengunci tampilan, bukan keamanan server.</div><div class="actions"><button class="btn" onclick="loginAdmin()">Masuk Dashboard</button><button class="secondary" onclick="closeModal()">Batal</button></div>`;$("modal").classList.add("show");
+}
+function loginAdmin(){if($("adminPin").value==="123456"){sessionStorage.setItem("haico_admin","yes");closeModal();$("adminPanel").classList.add("show");renderAdmin();$("adminPanel").scrollIntoView({behavior:"smooth"})}else alert("PIN salah.")}
+function logoutAdmin(){sessionStorage.removeItem("haico_admin");$("adminPanel").classList.remove("show")}
+let editing=null;
+async function saveProduct(){
+ let name=$("pName").value.trim(),game=$("pGame").value,price=Number($("pPrice").value),stock=Number($("pStock").value),detail=$("pDetail").value.trim(),file=$("pImage").files[0];
+ if(!name||!price||price<0){alert("Isi nama produk dan harga dengan benar.");return}
+ let image="";if(file){if(file.size>1800000){alert("Ukuran foto maksimal 1,8 MB untuk penyimpanan browser.");return}image=await new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})}
+ if(editing){let p=products.find(x=>x.id===editing);Object.assign(p,{name,game,price,stock,detail,image:image||p.image})}
+ else products.unshift({id:Date.now(),name,game,price,stock,detail,image,created:Date.now()});
+ save();renderProducts();renderAdmin();["pName","pPrice","pDetail","pImage"].forEach(x=>$(x).value="");$("pStock").value=1;editing=null;alert("Produk tersimpan di perangkat ini.");
+}
+function renderAdmin(){
+ $("adminList").innerHTML=products.map(p=>`<div class="admin-row"><span><b>${esc(p.name)}</b><br>${esc(p.game)} • ${rupiah(p.price)} • Stok ${p.stock}</span><span><button onclick="editProduct(${p.id})">Edit</button> <button onclick="deleteProduct(${p.id})">Hapus</button></span></div>`).join("")||"Belum ada produk.";
+ $("waNumber").value=settings.wa||"628972886626";$("igName").value=settings.ig||"haicostore_official.one";$("payOwner").value=settings.owner||"";$("payInfo").value=settings.payInfo||"";
+}
+function editProduct(id){let p=products.find(x=>x.id===id);if(!p)return;editing=id;$("pName").value=p.name;$("pGame").value=p.game;$("pPrice").value=p.price;$("pStock").value=p.stock;$("pDetail").value=p.detail;$("pImage").value="";window.scrollTo({top:$("adminPanel").offsetTop,behavior:"smooth"})}
+function deleteProduct(id){if(confirm("Hapus produk ini?")){products=products.filter(p=>p.id!==id);save();renderProducts();renderAdmin()}}
+function resetProducts(){if(confirm("Kembalikan produk contoh? Produk yang sekarang akan diganti.")){products=sample.map(p=>({...p}));save();renderProducts();renderAdmin()}}
+function saveSettings(){settings={wa:$("waNumber").value.replace(/\D/g,""),ig:$("igName").value.replace("@",""),owner:$("payOwner").value,payInfo:$("payInfo").value};localStorage.setItem("haico_settings",JSON.stringify(settings));$("igLink").href="https://instagram.com/"+settings.ig;$("igLink").textContent="Instagram @"+settings.ig;$("waLink").href="https://wa.me/"+settings.wa;alert("Pengaturan disimpan.");}
+function exportData(){let blob=new Blob([JSON.stringify({products,settings},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="backup-haico-store.json";a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.products))throw 0;products=d.products;settings=d.settings||{};save();localStorage.setItem("haico_settings",JSON.stringify(settings));renderProducts();renderAdmin();alert("Backup berhasil dipulihkan.")}catch{alert("File backup tidak valid.")}};r.readAsText(f)}
+$("year").textContent=new Date().getFullYear();renderGames();renderProducts();
+if(settings.wa){$("waLink").href="https://wa.me/"+settings.wa}
+if(settings.ig){$("igLink").href="https://instagram.com/"+settings.ig;$("igLink").textContent="Instagram @"+settings.ig}
+</script>
+</body></html>
