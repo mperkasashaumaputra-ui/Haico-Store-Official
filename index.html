@@ -212,10 +212,160 @@ async function loadProducts(){try{const snap=await getDocs(collection(db,"produc
 async function loadSettings(){try
 {const s=await getDoc(doc(db,"siteSettings","public"));if(s.exists())settings={...settings,...s.data()};applySettings()}catch(e){console.warn("Pengaturan memakai nilai bawaan",e)}}
 function applySettings(){$("waNumber").value=settings.wa||"";$("igName").value=settings.ig||"";$("payOwner").value=settings.owner||"";$("payInfo").value=settings.payInfo||"";$("igLink").href="https://instagram.com/"+(settings.ig||"haicostore_official.one");$("igLink").textContent="Instagram @"+(settings.ig||"haicostore_official.one");$("waLink").href="https://wa.me/"+(settings.wa||"628972886626")}
-window.saveProduct=async()=>{if(!currentUser||currentUser.uid!==OWNER_UID)return alert("Akses admin diperlukan.");const name=$("pName").value.trim(),price=Number($("pPrice").value),stock=Number($("pStock").value),data={name,game:$("pGame").value,price,stock,detail:$("pDetail").value.trim(),image:$("pImage").value.trim(),created:editing?(products.find(p=>p.id===editing)?.created||Date.now()):Date.now()};if(!name||!Number.isFinite(price)||price<0||!Number.isFinite(stock)||stock<0)return alert("Periksa nama, harga, dan stok.");try{if(editing)await updateDoc(doc(db,"products",editing),data);else await addDoc(collection(db,"products"),data);clearForm();await loadProducts();renderAdmin();alert("Produk berhasil disimpan ke Firebase.")}catch(e){alert("Gagal menyimpan: "+e.message)}};
-window.editProduct=id=>{const p=products.find(x=>x.id===id);if(!p)return;editing=id;$("pName").value=p.name;$("pGame").value=p.game;$("pPrice").value=p.price;$("pStock").value=p.stock;$("pDetail").value=p.detail||"";$("pImage").value=p.image||"";window.scrollTo({top:$("adminPanel").offsetTop,behavior:"smooth"})};
-window.deleteProduct=async id=>{if(!confirm("Hapus produk ini?"))return;try{await deleteDoc(doc(db,"products",id));await loadProducts();renderAdmin()}catch(e){alert("Gagal menghapus: "+e.message)}};
-window.clearForm=()=>{["pName","pPrice","pDetail","pImage"].forEach(x=>$(x).value="");$("pStock").value=1;editing=null};
+
+async function uploadImageToCloudinary(file) {
+  const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+  if (!allowedTypes.includes(file.type)) {
+    throw new Error("Gunakan gambar JPG, PNG, atau WEBP.");
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    throw new Error("Ukuran foto maksimal 5 MB.");
+  }
+
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("upload_preset", "haico_products");
+
+  const response = await fetch(
+    "https://api.cloudinary.com/v1_1/pjqxqwn0/image/upload",
+    { method: "POST", body: formData }
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.error?.message || "Upload foto gagal.");
+  }
+
+  return result.secure_url;
+}
+
+window.currentProductImage = "";
+
+$("pImage").addEventListener("change", () => {
+  const file = $("pImage").files[0];
+  const preview = $("imagePreview");
+
+  if (!file) return;
+
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)
+      || file.size > 5 * 1024 * 1024) {
+    alert("Pilih JPG, PNG, atau WEBP maksimal 5 MB.");
+    $("pImage").value = "";
+    return;
+  }
+
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+});
+
+window.saveProduct = async () => {
+  if (!currentUser || currentUser.uid !== OWNER_UID)
+    return alert("Akses admin diperlukan.");
+
+  const name = $("pName").value.trim();
+  const price = Number($("pPrice").value);
+  const stock = Number($("pStock").value);
+  const file = $("pImage").files[0];
+
+  if (!name || !Number.isFinite(price) || price < 0 ||
+      !Number.isFinite(stock) || stock < 0) {
+    return alert("Periksa nama, harga, dan stok.");
+  }
+
+  try {
+    let imageUrl = window.currentProductImage || "";
+
+    if (file) {
+      imageUrl = await uploadImageToCloudinary(file);
+    }
+
+    const data = {
+      name,
+      game: $("pGame").value,
+      price,
+      stock,
+      detail: $("pDetail").value.trim(),
+      image: imageUrl,
+      created: editing
+        ? (products.find(p => p.id === editing)?.created || Date.now())
+        : Date.now()
+    };
+
+    if (editing) {
+      await updateDoc(doc(db, "products", editing), data);
+    } else {
+      await addDoc(collection(db, "products"), data);
+    }
+
+    clearForm();
+    await loadProducts();
+    renderAdmin();
+    alert("Produk berhasil disimpan!");
+
+  } catch (e) {
+    console.error(e);
+    alert("Gagal menyimpan: " + e.message);
+  }
+};
+
+window.editProduct = id => {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+
+  editing = id;
+  $("pName").value = p.name;
+  $("pGame").value = p.game;
+  $("pPrice").value = p.price;
+  $("pStock").value = p.stock;
+  $("pDetail").value = p.detail || "";
+  $("pImage").value = "";
+
+  window.currentProductImage = p.image || "";
+
+  const preview = $("imagePreview");
+
+  if (p.image) {
+    preview.src = p.image;
+    preview.style.display = "block";
+  } else {
+    preview.style.display = "none";
+    preview.removeAttribute("src");
+  }
+
+  window.scrollTo({
+    top: $("adminPanel").offsetTop,
+    behavior: "smooth"
+  });
+};
+
+window.deleteProduct = async id => {
+  if (!confirm("Hapus produk ini?")) return;
+
+  try {
+    await deleteDoc(doc(db, "products", id));
+    await loadProducts();
+    renderAdmin();
+  } catch (e) {
+    alert("Gagal menghapus: " + e.message);
+  }
+};
+
+window.clearForm = () => {
+  ["pName", "pPrice", "pDetail", "pImage"].forEach(
+    x => $(x).value = ""
+  );
+
+  $("pStock").value = 1;
+  $("imagePreview").style.display = "none";
+  $("imagePreview").removeAttribute("src");
+
+  window.currentProductImage = "";
+  editing = null;
+};
+
 function renderAdmin(){$("adminList").innerHTML=products.map(p=>`<div class="admin-row"><span><b>${esc(p.name)}</b><br>${esc(p.game)} • ${rupiah(p.price)} • Stok ${p.stock}</span><span><button onclick="editProduct('${p.id}')">Edit</button> <button onclick="deleteProduct('${p.id}')">Hapus</button></span></div>`).join("")||"Belum ada produk.";applySettings()}
 window.saveSettings=async()=>{if(!currentUser||currentUser.uid!==OWNER_UID)return alert("Akses admin diperlukan.");settings={wa:$("waNumber").value.replace(/\D/g,""),ig:$("igName").value.replace("@",""),owner:$("payOwner").value,payInfo:$("payInfo").value};try{await setDoc(doc(db,"siteSettings","public"),settings);applySettings();alert("Pengaturan tersimpan.")}catch(e){alert("Gagal menyimpan pengaturan: "+e.message)}};
 onAuthStateChanged(auth,async user=>{currentUser=user;if(user&&user.uid===OWNER_UID){if($("adminPanel").classList.contains("show"))showAdmin()}else $("adminPanel").classList.remove("show")});
