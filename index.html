@@ -156,12 +156,13 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/fireba
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, collection, getDocs, addDoc, doc, updateDoc, deleteDoc, query, orderBy, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const firebaseConfig = {
-  apiKey: "ISI_API_KEY",
-  authDomain: "ISI_PROJECT_ID.firebaseapp.com",
-  projectId: "ISI_PROJECT_ID",
-  storageBucket: "ISI_PROJECT_ID.appspot.com",
-  messagingSenderId: "ISI_MESSAGING_SENDER_ID",
-  appId: "ISI_APP_ID"
+  apiKey: "AIzaSyDIXMAg6MdR56WxS5GpvtLvRVF44Jp2hH4",
+  authDomain: "haico-store-official.firebaseapp.com",
+  projectId: "haico-store-official",
+  storageBucket: "haico-store-official.firebasestorage.app",
+  messagingSenderId: "470362429697",
+  appId: "1:470362429697:web:9d92ab430a9dfee504a300",
+  measurementId: "G-6RV3C8ZLRW"
 };
 const OWNER_UID = "UEWkQFubhBZBQtPMS4lI3oDFOZb2";
 const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
